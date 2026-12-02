@@ -24,7 +24,7 @@ public class FrmMarcas : Form
         Controls.Add(UiHelper.CriarBotao("Excluir", 240, 80, BtnInserir_Click));
         Controls.Add(UiHelper.CriarBotao("Limpar", 350, 80, BtnInserir_Click));
 
-        dvgMarcas.CellClick += DvgMarcas_CellClick;
+        dgvMarcas.CellClick += DgvMarcas_CellClick;
         Controls.Add(dgvMarcas);
 
         Load += (sender, e) => CarregarMarcas();
@@ -79,14 +79,14 @@ public class FrmMarcas : Form
             return;
         }
 
-        if (!UiHelper.Confirmar($"Deseja realmente ecluir a marca '{_marcaSelecionada.Nome}'?"))
+        if (!UiHelper.Confirmar($"Deseja realmente excluir a marca '{_marcaSelecionada.Nome}'?"))
         {
             return;
         }
 
         try
         {
-            _marcaSelecionada.Excluir(_marcaSelecionada.Codigo);
+            _marcaService.Excluir(_marcaSelecionada.Codigo);
 
             UiHelper.Sucesso("Marca excluída com sucesso!");
             CarregarMarcas();
