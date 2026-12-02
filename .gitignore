@@ -426,3 +426,7 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Configuração local (contém a senha do banco)
+src/GestaoVeiculos.UI/appsettings.json
+
