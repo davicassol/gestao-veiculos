@@ -21,8 +21,9 @@ public class FrmMarcas : Form
         Controls.Add(UiHelper.CriarRotulo("Nome:", 20, 22));
         Controls.Add(txtNome);
         Controls.Add(UiHelper.CriarBotao("Inserir", 20, 80, BtnInserir_Click));
-        Controls.Add(UiHelper.CriarBotao("Excluir", 240, 80, BtnInserir_Click));
-        Controls.Add(UiHelper.CriarBotao("Limpar", 350, 80, BtnInserir_Click));
+        Controls.Add(UiHelper.CriarBotao("Alterar", 130, 80, BtnAlterar_Click));
+        Controls.Add(UiHelper.CriarBotao("Excluir", 240, 80, BtnExcluir_Click));
+        Controls.Add(UiHelper.CriarBotao("Limpar", 350, 80, BtnLimpar_Click));
 
         dgvMarcas.CellClick += DgvMarcas_CellClick;
         Controls.Add(dgvMarcas);
@@ -105,7 +106,13 @@ public class FrmMarcas : Form
 
     private void DgvMarcas_CellClick(object? sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex < 0) { return; }
+        if (e.RowIndex < 0)
+        {
+            return;
+        }
+
+        _marcaSelecionada = dgvMarcas.Rows[e.RowIndex].DataBoundItem as Marca;
+        txtNome.Text = _marcaSelecionada?.Nome ?? string.Empty;
     }
 
     private void CarregarMarcas()

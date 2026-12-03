@@ -31,6 +31,7 @@ public static class TradutorErroBanco
                     break;
 
                 //chave estrangeira
+                case "23001":
                 case "23503":
                     mensagem = mensagemChaveEstrangeira
                         ?? "A operação não é permitida porque o registro está relacionado a outros dados.";
