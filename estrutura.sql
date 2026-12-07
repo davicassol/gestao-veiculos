@@ -25,6 +25,8 @@ CREATE TABLE veiculo (
         CHECK (tipo IN ('CARRO', 'MOTO', 'CAMINHAO')),
     CONSTRAINT ck_veiculo_placa_preenchida
         CHECK (LENGTH(TRIM(placa)) > 0),
+    CONSTRAINT ck_veiculo_placa_valida
+        CHECK (placa ~ '^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$'),
     CONSTRAINT ck_veiculo_modelo_preenchido
         CHECK (LENGTH(TRIM(modelo)) > 0)
 );
