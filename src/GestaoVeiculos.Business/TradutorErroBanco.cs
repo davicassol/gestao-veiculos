@@ -107,6 +107,10 @@ public static class TradutorErroBanco
         {
             return "Tipo de veículo inválido.";
         }
+        else if (pg.ConstraintName == "ck_veiculo_placa_valida")
+        {
+            return "Placa inválida. Use o formato antigo (ABC1234) ou Mercosul (ABC1D23).";
+        }
         else
         {
             //mensagem da trigger
